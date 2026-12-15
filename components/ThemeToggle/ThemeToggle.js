@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { LuMoonStar, LuPanelsTopLeft, LuSunMedium } from "react-icons/lu";
+import { LuMoonStar, LuPalette, LuSunMedium } from "react-icons/lu";
 import { COLOR_KEY, DESIGN_KEY, ensureV2Stylesheet, readPreference, setPreference } from "@/lib/theme-preferences";
 import { withDesignStyles } from "@/lib/design-styles";
 import baseStyles from "./ThemeToggle.module.css";
@@ -80,7 +80,7 @@ export default function ThemeToggle() {
         disabled={loading}
         onClick={toggleDesign}
       >
-        <LuPanelsTopLeft aria-hidden="true" />
+        <LuPalette aria-hidden="true" />
       </button>
     </div>
   );
