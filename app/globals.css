@@ -1,43 +1,43 @@
 :root {
     color-scheme: dark;
-    --bg-dark: #0b0f17;
-    --bg-header: rgba(11, 15, 23, .85);
-    --bg-card: #131926;
-    --text-main: #fff;
-    --text-muted: #94a3b8;
-    --accent-green: #10b981;
-    --accent-green-dark: #059669;
-    --accent-green-bg: rgba(16, 185, 129, .1);
-    --accent-amber: #f59e0b;
-    --accent-amber-bg: rgba(245, 158, 11, .1);
-    --accent-blue: #3b82f6;
-    --accent-blue-bg: rgba(59, 130, 246, .1);
-    --border-color: #1e293b;
-    --border-highlight: #334155;
+    --bg-dark: #172416;
+    --bg-header: rgba(23, 36, 22, .9);
+    --bg-card: #20331f;
+    --text-main: #f8f5eb;
+    --text-muted: #c2cbb9;
+    --accent-green: #e6511a;
+    --accent-green-dark: #c74316;
+    --accent-green-bg: rgba(230, 81, 26, .15);
+    --accent-amber: #c6a162;
+    --accent-amber-bg: rgba(198, 161, 98, .18);
+    --accent-blue: #ef7840;
+    --accent-blue-bg: rgba(239, 120, 64, .15);
+    --border-color: #354a32;
+    --border-highlight: #56734c;
     --card-shadow: 0 20px 40px rgba(0, 0, 0, .5);
-    --stat-card-bg: rgba(255, 255, 255, .02);
+    --stat-card-bg: rgba(248, 245, 235, .025);
     --transition: all .3s ease;
     --page-gutter: clamp(1rem, 3vw, 2.5rem);
 }
 
 :root[data-theme='light'] {
     color-scheme: light;
-    --bg-dark: #f8fafc;
-    --bg-header: rgba(248, 250, 252, .85);
-    --bg-card: #fff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --accent-green: #059669;
-    --accent-green-dark: #047857;
-    --accent-green-bg: rgba(5, 150, 105, .1);
-    --accent-amber: #d97706;
-    --accent-amber-bg: rgba(217, 119, 6, .1);
-    --accent-blue: #2563eb;
-    --accent-blue-bg: rgba(37, 99, 235, .1);
-    --border-color: #e2e8f0;
-    --border-highlight: #cbd5e1;
-    --card-shadow: 0 10px 30px rgba(0, 0, 0, .08);
-    --stat-card-bg: rgba(0, 0, 0, .02);
+    --bg-dark: #f4f2e9;
+    --bg-header: rgba(244, 242, 233, .92);
+    --bg-card: #fffdf7;
+    --text-main: #263323;
+    --text-muted: #596654;
+    --accent-green: #d44716;
+    --accent-green-dark: #b83b13;
+    --accent-green-bg: rgba(214, 71, 22, .1);
+    --accent-amber: #96723b;
+    --accent-amber-bg: rgba(198, 161, 98, .2);
+    --accent-blue: #426337;
+    --accent-blue-bg: rgba(66, 99, 55, .11);
+    --border-color: #ded9c9;
+    --border-highlight: #c6bfa9;
+    --card-shadow: 0 10px 30px rgba(35, 64, 29, .1);
+    --stat-card-bg: rgba(35, 64, 29, .025);
 }
 
 /* The optional stylesheet is fetched only for saved V2 visitors. Hide the
