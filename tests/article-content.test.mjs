@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { marked } from "marked";
-import { sanitizeContent } from "../lib/article-content.js";
+import { findInlineContentImage, rewriteInlineContentImages, sanitizeContent } from "../lib/article-content.js";
+const inlineImage = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
 
 test("pasted HTML keeps article structure without editor spacing or unsafe styles", () => {
   const html = `<div style="margin: 80px"><h1>Technical title</h1><p>&nbsp;</p>
@@ -24,6 +25,18 @@ test("empty paragraph cleanup preserves linked images and intentional breaks", (
   assert.doesNotMatch(result, /<p><span> <\/span><\/p>/);
   assert.match(result, /<p><a href="https:\/\/example.com"[^>]*><img[^>]*alt="Diagram"[^>]*><\/a><\/p>/);
   assert.match(result, /<p>first<br\s*\/>second<\/p>/);
+});
+
+test("inline image bytes are moved out of article HTML without dropping following content", () => {
+  const html = sanitizeContent(`<p>Before</p><p><img src="${inlineImage}" alt="Diagram"></p><p>After the diagram</p>`);
+  const result = rewriteInlineContentImages(html, "507f1f77bcf86cd799439011");
+  const key = result.match(/\/content\/([a-f0-9]{64})/i)?.[1];
+
+  assert.ok(key);
+  assert.doesNotMatch(result, /data:image/);
+  assert.match(result, /<p>After the diagram<\/p>/);
+  assert.equal(findInlineContentImage(html, key), inlineImage);
+  assert.equal(findInlineContentImage(result, key), null);
 });
 
 test("Markdown from a technical article survives conversion and sanitization", () => {
